@@ -87,7 +87,7 @@ Cada notebook se ejecuta de forma independiente. Se listan en orden cronológico
 
 ## Reproducibilidad
 
-- **Librerías principales:** `numpy`, `pandas`, `scipy`, `matplotlib`, `statsmodels`, `yfinance`; `numba` (opcional, acelera las simulaciones); y, para los primeros notebooks, `pykalman`, `hmmlearn`, `quantstats`, `gudhi`, `ripser` y `kmapper`. Cada notebook incluye su celda de instalación.
+- **Librerías principales:** `numpy`, `pandas`, `scipy`, `matplotlib`, `statsmodels`, `yfinance`; `numba` (opcional, acelera las simulaciones); y, para los primeros notebooks, `pykalman`, `hmmlearn`, `quantstats`, `gudhi`, `ripser` y `kmapper`. Los notebooks que requieren paquetes no estándar incluyen su celda de instalación; el resto usa únicamente las dependencias listadas en la sección Reproducibilidad.
 - **Datos horarios.** Yahoo Finance solo ofrece los últimos ~729 días, por lo que la ventana de datos se desplaza con la fecha de descarga: **los resultados horarios no son exactamente reproducibles** en una fecha posterior (al refrescar los datos, el bruto de una configuración cambió ~40%). Los resultados diarios usan el archivo `data_diaria.pkl` del repositorio.
 - **Orden de lectura sugerido:** `Backtest-Corregido` → `Amplitud` → `Datos-Diarios` → `Contraste`, con `Seccion_Auditoria.pdf` como referencia del punto de inflexión del proyecto.
 
@@ -100,6 +100,7 @@ Cada notebook se ejecuta de forma independiente. Se listan en orden cronológico
 - Los p-valores de pairs trading usan ventanas de entrenamiento traslapadas (optimistas) y no se corrigieron por todas las configuraciones exploradas.
 - Se probó una sola regla por familia de estrategias; no se evaluó *carry* (requiere tasas de interés, no disponibles en la fuente).
 - Muestras cortas para ganancias modestas: ni siquiera el control con prima documentada se distingue del azar con 27 años.
+- Los datos horarios (yfinance, ventana móvil de ~2 años) no se incluyen en el repositorio; los resultados que dependen de ellos (Walk-Forward, Remuestreo-Costos, Amplitud, Eventos) no son exactamente reproducibles, porque cambian al refrescar la descarga. Las conclusiones principales se verificaron además con datos diarios (data_diaria.pkl), que sí están incluidos.
 
 ---
 
